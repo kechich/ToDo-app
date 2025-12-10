@@ -1,0 +1,16 @@
+<section class="mt-4 rounded-2xl border border-zinc-800 p-4 bg-zinc-900/60">
+  <div class="flex gap-2">
+    <input 
+    class="flex-1 rounded-lg bg-zinc-900 px-3 py-2 ring-1 ring-zinc-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    placeholder="what needs to be done?"
+    aria-label="new todo"
+    [(ngModel)]="newTitle"
+    (keyup.enter)="addTodo(newTitle); newTitle=''"
+    />
+    <button class="rounded-lg bg-zinc-600 px-4 py-2 font-medium hover:bg-zinc-500"
+    (click)="addTodo(newTitle); newTitle=''"
+    >
+      Add
+    </button>
+  </div>
+</section>

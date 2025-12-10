@@ -1,0 +1,75 @@
+<section class="mt-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+  @if (stats().total === 0) {
+    <p class="text-zinc-400 text-center">No todos found</p>
+  }
+  @else {
+    <!-- stats -->
+    <app-todo-stats></app-todo-stats>
+    <!-- List -->
+  <ul role="list" class="space-y-2 max-h-80 overflow-auto pr-1">
+    @for (todo of todos(); track todo.id) {
+      <!-- Active todo -->
+    <li
+    class="group flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-3 hover:border-zinc-700 hover:bg-zinc-900"
+    [class.bg-zinc-900/80]="!todo.completed"
+    [class.bg-zinc-900/40]="todo.completed"
+    [class.opacity-70]="todo.completed"
+    [class.hover\:opacity-100]="todo.completed"
+    [class.hover\:bg-zinc-900/60]="todo.completed"
+    >
+    <label class="flex flex-1 items-center gap-3">
+      <input type="checkbox" class="size-4 accent-indigo-500" [checked]="todo.completed" 
+      (click)="toggleTodo(todo.id)" 
+      />
+      <input
+        class="flex-1 rounded-md bg-transparent px-2 py-1 ring-1 ring-transparent focus:outline-none focus:ring-zinc-700"
+        [class.line-through]="todo.completed"
+        [class.text-zinc-400]="todo.completed"
+        [value]="todo.title"
+        [readOnly]="todo.completed"
+        value="{{todo.title}}"
+        (keyup.enter)="renameTodo(todo.id,$event.target.value)"
+
+      />
+    </label>
+
+    <!-- TIMER SECTION -->
+  <div class="flex items-center gap-2">
+
+    <!-- User enters minutes -->
+    <input
+      type="number"
+      min="1"
+      [(ngModel)]="todo.inputMinutes"
+      placeholder="Min"
+      class="w-16 rounded-md bg-transparent border border-zinc-700 px-2 py-1 text-zinc-300"
+      (keyup.enter)="startTaskTimer(todo)"
+      />
+
+    <!-- Start timer button -->
+    <button
+      (click)="startTaskTimer(todo)"
+      class="rounded-md border border-zinc-700 px-2 py-1 text-zinc-300 hover:text-white hover:border-zinc-500"
+    >
+      ▶
+    </button>
+
+    <!-- Countdown display -->
+    <span class="text-xs text-zinc-400 w-14 text-right">
+      {{ formatTime(todo.timeLeft) }}
+    </span>
+  </div>
+
+    <button
+      class="rounded-md border border-zinc-700 px-2 py-1 text-zinc-300 transition hover:border-zinc-500 hover:text-white"
+      (click)="removeTodo(todo.id)"
+    >
+      ✕
+    </button>
+  </li>
+    }
+  </ul>
+  }
+</section>
+
+
